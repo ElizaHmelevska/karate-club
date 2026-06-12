@@ -14,9 +14,15 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('surname');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->enum('role', ['student', 'coach', 'admin'])->default('student');
+            $table->foreignId('rank_id')->nullable()->constrained('ranks')->nullOnDelete();
+            $table->string('gender', 20)->nullable();
+            $table->unsignedSmallInteger('birth_year')->nullable();
             $table->string('password');
+            $table->softDeletes();
             $table->rememberToken();
             $table->timestamps();
         });
