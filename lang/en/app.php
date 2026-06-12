@@ -1,0 +1,56 @@
+<?php
+
+return [
+    'trainings'       => 'Trainings',
+    'profile'         => 'Profile',
+    'students'        => 'Students',
+    'users'           => 'Users',
+    'login'           => 'Login',
+    'logout'          => 'Logout',
+    'register'        => 'Register',
+
+    'training_list'       => 'Training Schedule',
+    'add_training'        => 'Add Training',
+    'edit_training'       => 'Edit Training',
+    'delete_training'     => 'Delete Training',
+    'training_detail'     => 'Training Details',
+    'coach'               => 'Coach',
+    'location'            => 'Location',
+    'start_time'          => 'Start',
+    'end_time'            => 'End',
+    'max_students'        => 'Max Students',
+    'registered_students' => 'Registered Students',
+    'no_trainings'        => 'No trainings found.',
+    'spots_left'          => 'Spots left',
+    'full'                => 'Full',
+
+    'register_for_training'  => 'Register for Training',
+    'cancel_registration'    => 'Cancel Registration',
+    'already_registered'     => 'You are registered',
+
+    'filter'          => 'Filter',
+    'all_locations'   => 'All locations',
+    'all_coaches'     => 'All coaches',
+    'date'            => 'Date',
+    'clear_filters'   => 'Clear filters',
+
+    'student_list'    => 'Student List',
+    'rank'            => 'Rank',
+    'update_rank'     => 'Update Rank',
+    'name'            => 'Name',
+    'surname'         => 'Surname',
+    'email'           => 'Email',
+
+    'save'            => 'Save',
+    'cancel'          => 'Cancel',
+    'back'            => 'Back',
+    'actions'         => 'Actions',
+
+    'training_created'   => 'Training added successfully!',
+    'training_updated'   => 'Training updated!',
+    'training_deleted'   => 'Training deleted.',
+    'registered_success' => 'Successfully registered for training!',
+    'cancelled_success'  => 'Registration cancelled.',
+    'rank_updated'       => 'Rank updated!',
+    'training_full'      => 'Training is full.',
+];

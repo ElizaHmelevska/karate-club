@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,28 +8,37 @@
 </head>
 <body>
     <nav>
-        <a href="{{ route('trainings.index') }}">Karate klubs</a>
+        <a href="{{ route('trainings.index') }}">Karate Club</a>
+
+        {{-- Language switcher --}}
+        <a href="{{ route('language.switch', 'lv') }}" @if(app()->getLocale() === 'lv') style="font-weight:bold" @endif>LV</a>
+        |
+        <a href="{{ route('language.switch', 'en') }}" @if(app()->getLocale() === 'en') style="font-weight:bold" @endif>EN</a>
 
         @auth
             <span>{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
 
-            @if(auth()->user()->isCoach() || auth()->user()->isAdmin())
-                <a href="{{ route('trainings.create') }}">Pievienot treniņu</a>
-            @endif
+            @can('create', App\Models\Training::class)
+            <a href="{{ route('trainings.create') }}">{{ __('app.add_training') }}</a>
+            @endcan
+
+            @can('create', App\Models\Training::class)
+            <a href="{{ route('students.index') }}">{{ __('app.students') }}</a>
+            @endcan
 
             @if(auth()->user()->isAdmin())
-                <a href="{{ route('admin.users.index') }}">Lietotāji</a>
+                <a href="{{ route('admin.users.index') }}">{{ __('app.users') }}</a>
             @endif
 
-            <a href="{{ route('profile.show') }}">Profils</a>
+            <a href="{{ route('profile.show') }}">{{ __('app.profile') }}</a>
 
             <form method="POST" action="{{ route('logout') }}" style="display:inline">
                 @csrf
-                <button type="submit">Iziet</button>
+                <button type="submit">{{ __('app.logout') }}</button>
             </form>
         @else
-            <a href="{{ route('login') }}">Pieteikties</a>
-            <a href="{{ route('register') }}">Reģistrēties</a>
+            <a href="{{ route('login') }}">{{ __('app.login') }}</a>
+            <a href="{{ route('register') }}">{{ __('app.register') }}</a>
         @endauth
     </nav>
 
