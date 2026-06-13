@@ -53,4 +53,33 @@ return [
     'cancelled_success'  => 'Registration cancelled.',
     'rank_updated'       => 'Rank updated!',
     'training_full'      => 'Training is full.',
+
+    // Profile
+    'my_profile'      => 'My Profile',
+    'edit_profile'    => 'Edit Profile',
+    'gender'          => 'Gender',
+    'birth_year'      => 'Birth Year',
+    'profile_photo'   => 'Profile Photo',
+    'change_photo'    => 'Change Photo',
+    'profile_updated' => 'Profile updated!',
+    'male'            => 'Male',
+    'female'          => 'Female',
+    'role'            => 'Role',
+
+    // Admin
+    'admin_panel'     => 'Administration Panel',
+    'all_users'       => 'All Users',
+    'change_role'     => 'Change Role',
+    'delete_user'     => 'Delete User',
+    'restore_user'    => 'Restore User',
+    'restore_training'=> 'Restore Training',
+    'deleted_users'   => 'Deleted Users',
+    'deleted_trainings' => 'Deleted Trainings',
+    'trash'           => 'Trash',
+    'user_deleted'    => 'User deleted.',
+    'user_restored'   => 'User restored!',
+    'training_restored' => 'Training restored!',
+    'role_updated'    => 'Role updated!',
+    'no_deleted_users'     => 'No deleted users.',
+    'no_deleted_trainings' => 'No deleted trainings.',
 ];

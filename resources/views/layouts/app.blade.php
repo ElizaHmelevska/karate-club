@@ -16,18 +16,15 @@
         <a href="{{ route('language.switch', 'en') }}" @if(app()->getLocale() === 'en') style="font-weight:bold" @endif>EN</a>
 
         @auth
-            <span>{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
+            <span>{{ Auth::user()->name }}</span>
 
             @can('create', App\Models\Training::class)
-            <a href="{{ route('trainings.create') }}">{{ __('app.add_training') }}</a>
+                <a href="{{ route('trainings.create') }}">{{ __('app.add_training') }}</a>
+                <a href="{{ route('students.index') }}">{{ __('app.students') }}</a>
             @endcan
 
-            @can('create', App\Models\Training::class)
-            <a href="{{ route('students.index') }}">{{ __('app.students') }}</a>
-            @endcan
-
-            @if(auth()->user()->isAdmin())
-                <a href="{{ route('admin.users.index') }}">{{ __('app.users') }}</a>
+            @if(Auth::user()->isAdmin())
+                <a href="{{ route('admin.users.index') }}">{{ __('app.admin_panel') }}</a>
             @endif
 
             <a href="{{ route('profile.show') }}">{{ __('app.profile') }}</a>

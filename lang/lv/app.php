@@ -54,4 +54,33 @@ return [
     'cancelled_success'  => 'Reģistrācija atcelta.',
     'rank_updated'       => 'Rangs atjaunināts!',
     'training_full'      => 'Treniņš ir pilns.',
+
+    // Profile
+    'my_profile'      => 'Mans profils',
+    'edit_profile'    => 'Rediģēt profilu',
+    'gender'          => 'Dzimums',
+    'birth_year'      => 'Dzimšanas gads',
+    'profile_photo'   => 'Profila foto',
+    'change_photo'    => 'Mainīt foto',
+    'profile_updated' => 'Profils atjaunināts!',
+    'male'            => 'Vīrietis',
+    'female'          => 'Sieviete',
+    'role'            => 'Loma',
+
+    // Admin
+    'admin_panel'     => 'Administrācijas panelis',
+    'all_users'       => 'Visi lietotāji',
+    'change_role'     => 'Mainīt lomu',
+    'delete_user'     => 'Dzēst lietotāju',
+    'restore_user'    => 'Atjaunot lietotāju',
+    'restore_training'=> 'Atjaunot treniņu',
+    'deleted_users'   => 'Dzēstie lietotāji',
+    'deleted_trainings' => 'Dzēstie treniņi',
+    'trash'           => 'Miskaste',
+    'user_deleted'    => 'Lietotājs dzēsts.',
+    'user_restored'   => 'Lietotājs atjaunots!',
+    'training_restored' => 'Treniņš atjaunots!',
+    'role_updated'    => 'Loma atjaunināta!',
+    'no_deleted_users'     => 'Nav dzēstu lietotāju.',
+    'no_deleted_trainings' => 'Nav dzēstu treniņu.',
 ];

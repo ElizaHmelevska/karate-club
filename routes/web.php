@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn() => redirect()->route('trainings.index'));
@@ -25,7 +27,6 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [LoginController::class, 'destroy'])
      ->name('logout')->middleware('auth');
-
 
 Route::get('/trainings', [TrainingController::class, 'index'])->name('trainings.index');
 
@@ -53,8 +54,17 @@ Route::middleware(['auth', 'role:coach,admin'])->group(function () {
     Route::put('/students/{user}', [StudentController::class, 'update'])->name('students.update');
 });
 
-Route::get('/profile', fn() => 'Profils — atnāks 3. dienā')
-     ->name('profile.show')->middleware('auth');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile',        [UserController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit',   [UserController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile',        [UserController::class, 'update'])->name('profile.update');
+});
 
-Route::get('/admin/users', fn() => 'Lietotāji — atnāks 3. dienā')
-     ->name('admin.users.index')->middleware(['auth', 'role:admin']);
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/users',                  [AdminController::class, 'index'])->name('admin.users.index');
+    Route::put('/admin/users/{user}/role',      [AdminController::class, 'updateRole'])->name('admin.users.role');
+    Route::delete('/admin/users/{user}',        [AdminController::class, 'destroy'])->name('admin.users.destroy');
+    Route::post('/admin/users/{user}/restore',  [AdminController::class, 'restore'])->name('admin.users.restore');
+    Route::post('/admin/trainings/{training}/restore', [AdminController::class, 'restoreTraining'])->name('admin.trainings.restore');
+    Route::get('/admin/trash',                  [AdminController::class, 'trash'])->name('admin.trash');
+});
