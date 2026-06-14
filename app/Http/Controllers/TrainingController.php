@@ -108,4 +108,38 @@ class TrainingController extends Controller
         return redirect()->route('trainings.index')
                          ->with('success', __('app.training_deleted'));
     }
+
+    /** Returns filtered trainings as JSON for AJAX requests */
+    public function filter(Request $request)
+    {
+        $query = Training::with(['coach', 'location', 'registrations'])
+                        ->orderBy('starts_at');
+
+        if ($request->filled('location_id')) {
+            $query->where('location_id', $request->location_id);
+        }
+        if ($request->filled('coach_id')) {
+            $query->where('coach_id', $request->coach_id);
+        }
+        if ($request->filled('date')) {
+            $query->whereDate('starts_at', $request->date);
+        }
+
+        $trainings = $query->get()->map(function ($training) {
+            return [
+                'id'           => $training->id,
+                'starts_at'    => $training->starts_at->format('d.m.Y H:i'),
+                'ends_at'      => $training->ends_at->format('H:i'),
+                'coach'        => $training->coach->name . ' ' . $training->coach->surname,
+                'location'     => $training->location->name,
+                'address'      => $training->location->address,
+                'spots'        => $training->registrations->count(),
+                'max_students' => $training->max_students,
+                'has_space'    => $training->hasSpace(),
+                'url'          => route('trainings.show', $training->id),
+            ];
+        });
+
+        return response()->json($trainings);
+    }
 }

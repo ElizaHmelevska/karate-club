@@ -29,6 +29,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])
      ->name('logout')->middleware('auth');
 
 Route::get('/trainings', [TrainingController::class, 'index'])->name('trainings.index');
+Route::get('/trainings/filter', [TrainingController::class, 'filter'])->name('trainings.filter');
 
 Route::middleware('auth')->group(function () {
     Route::get('/trainings/create',          [TrainingController::class, 'create'])->name('trainings.create');
