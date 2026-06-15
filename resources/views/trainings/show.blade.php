@@ -17,6 +17,19 @@
     {{ $training->location->name }}, {{ $training->location->address }}
 </p>
 
+<div class="map-container">
+    <iframe
+        width="600"
+        height="300"
+        style="border:0; border-radius: 8px;"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        title="{{ $training->location->name }}"
+        src="https://maps.google.com/maps?q={{ urlencode($training->location->address) }}&output=embed">
+    </iframe>
+</div>
+
 <p><strong>{{ __('app.registered_students') }}:</strong>
     {{ $training->students->count() }}
     @if($training->max_students)

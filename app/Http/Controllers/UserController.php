@@ -10,7 +10,10 @@ class UserController extends Controller
 {
     public function show()
     {
+        /** @var \App\Models\User $user */
         $user = Auth::user();
+        $user->load('rankHistory.rank', 'rankHistory.awardedBy');
+
         return view('profile.show', compact('user'));
     }
 

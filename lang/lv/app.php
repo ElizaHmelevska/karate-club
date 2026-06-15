@@ -83,4 +83,8 @@ return [
     'role_updated'    => 'Loma atjaunināta!',
     'no_deleted_users'     => 'Nav dzēstu lietotāju.',
     'no_deleted_trainings' => 'Nav dzēstu treniņu.',
+
+    'belt_history' => 'Jostu vēsture',
+    'exam_date'    => 'Eksāmena datums',
+    'awarded_by'   => 'Piešķīra',
 ];

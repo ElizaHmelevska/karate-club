@@ -95,5 +95,32 @@ class DatabaseSeeder extends Seeder
             'ends_at'   => now()->next('Friday')->setTime(11, 0),
             'max_students' => 15,
         ]);
+
+        $andris = User::where('email', 'andris@karate.lv')->first();
+        $marta  = User::where('email', 'marta@karate.lv')->first();
+        $yellow = \App\Models\Rank::where('color', 'yellow')->first()->id;
+
+        \App\Models\RankHistory::create([
+            'user_id'    => $andris->id,
+            'rank_id'    => $white,
+            'awarded_by' => $janis->id,
+            'exam_date'  => now()->subMonths(8)->toDateString(),
+        ]);
+
+        \App\Models\RankHistory::create([
+            'user_id'    => $andris->id,
+            'rank_id'    => $yellow,
+            'awarded_by' => $janis->id,
+            'exam_date'  => now()->subMonths(2)->toDateString(),
+        ]);
+
+        $andris->update(['rank_id' => $yellow]);
+
+        \App\Models\RankHistory::create([
+            'user_id'    => $marta->id,
+            'rank_id'    => $white,
+            'awarded_by' => $anna->id,
+            'exam_date'  => now()->subMonths(3)->toDateString(),
+        ]);
     }
 }

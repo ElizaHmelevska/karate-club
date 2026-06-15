@@ -82,4 +82,8 @@ return [
     'role_updated'    => 'Role updated!',
     'no_deleted_users'     => 'No deleted users.',
     'no_deleted_trainings' => 'No deleted trainings.',
+
+    'belt_history' => 'Belt History',
+    'exam_date'    => 'Exam Date',
+    'awarded_by'   => 'Awarded by',
 ];

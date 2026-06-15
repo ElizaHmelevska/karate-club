@@ -59,6 +59,11 @@ class User extends Authenticatable
         )->withTimestamps();
     }
 
+    public function rankHistory(): HasMany
+    {
+        return $this->hasMany(RankHistory::class)->orderBy('exam_date', 'desc');
+    }
+
     public function isAdmin(): bool   { return $this->role === 'admin'; }
     public function isCoach(): bool   { return $this->role === 'coach'; }
     public function isStudent(): bool { return $this->role === 'student'; }

@@ -39,6 +39,42 @@
     </div>
 </div>
 
+{{-- Belt history --}}
+@if($user->rankHistory->isNotEmpty())
+    <h2>{{ __('app.belt_history') }}</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>{{ __('app.date') }}</th>
+                <th>{{ __('app.rank') }}</th>
+                <th>{{ __('app.awarded_by') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($user->rankHistory as $entry)
+                <tr>
+                    <td>{{ $entry->exam_date->format('d.m.Y') }}</td>
+                    <td>
+                        @if($entry->rank)
+                            <span class="{{ $entry->rank->badgeClass() }}">{{ $entry->rank->name }}</span>
+                        @else
+                            —
+                        @endif
+                    </td>
+                    <td>
+                        @if($entry->awardedBy)
+                            {{ $entry->awardedBy->name }} {{ $entry->awardedBy->surname }}
+                        @else
+                            —
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+@endif
+
 {{-- Personal training schedule --}}
 @if($user->isStudent())
     <h2>{{ __('app.training_list') }}</h2>
