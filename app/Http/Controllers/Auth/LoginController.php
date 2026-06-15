@@ -24,12 +24,12 @@ class LoginController extends Controller
             $request->session()->regenerate();
 
             return redirect()->intended(route('trainings.index'))
-                             ->with('success', 'Laipni lūdzam atpakaļ!');
+                    ->with('success', __('app.welcome_back'));
         }
 
         return back()
-            ->withInput($request->only('email'))
-            ->withErrors(['email' => 'Nepareizs e-pasts vai parole.']);
+        ->withInput($request->only('email'))
+        ->withErrors(['email' => __('app.invalid_credentials')]);
     }
 
     public function destroy(Request $request)

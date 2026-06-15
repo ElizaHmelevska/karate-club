@@ -1,50 +1,61 @@
 @extends('layouts.app')
-@section('title', 'Reģistrācija')
+@section('title', __('app.register_title'))
 
 @section('content')
-<h1>Reģistrācija</h1>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1 class="mb-4">{{ __('app.register_title') }}</h1>
 
-<form method="POST" action="{{ route('register.store') }}">
-    @csrf
+        <form method="POST" action="{{ route('register.store') }}">
+            @csrf
 
-    <label>Vārds
-        <input type="text" name="name" value="{{ old('name') }}" required>
-    </label>
-    @error('name')<span>{{ $message }}</span>@enderror
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.name') }}</label>
+                <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
+                @error('name')<div class="text-danger small">{{ $message }}</div>@enderror
+            </div>
 
-    <label>Uzvārds
-        <input type="text" name="surname" value="{{ old('surname') }}" required>
-    </label>
-    @error('surname')<span>{{ $message }}</span>@enderror
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.surname') }}</label>
+                <input type="text" name="surname" class="form-control" value="{{ old('surname') }}" required>
+                @error('surname')<div class="text-danger small">{{ $message }}</div>@enderror
+            </div>
 
-    <label>E-pasts
-        <input type="email" name="email" value="{{ old('email') }}" required>
-    </label>
-    @error('email')<span>{{ $message }}</span>@enderror
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.email') }}</label>
+                <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
+                @error('email')<div class="text-danger small">{{ $message }}</div>@enderror
+            </div>
 
-    <label>Parole
-        <input type="password" name="password" required>
-    </label>
-    @error('password')<span>{{ $message }}</span>@enderror
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.password') }}</label>
+                <input type="password" name="password" class="form-control" required>
+                @error('password')<div class="text-danger small">{{ $message }}</div>@enderror
+            </div>
 
-    <label>Apstiprināt paroli
-        <input type="password" name="password_confirmation" required>
-    </label>
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.confirm_password') }}</label>
+                <input type="password" name="password_confirmation" class="form-control" required>
+            </div>
 
-    <label>Dzimums
-        <select name="gender">
-            <option value="">— nav norādīts —</option>
-            <option value="Vīrietis" @selected(old('gender') === 'Vīrietis')>Vīrietis</option>
-            <option value="Sieviete" @selected(old('gender') === 'Sieviete')>Sieviete</option>
-        </select>
-    </label>
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.gender') }}</label>
+                <select name="gender" class="form-select">
+                    <option value="">{{ __('app.not_specified') }}</option>
+                    <option value="Vīrietis" @selected(old('gender') === 'Vīrietis')>{{ __('app.male') }}</option>
+                    <option value="Sieviete" @selected(old('gender') === 'Sieviete')>{{ __('app.female') }}</option>
+                </select>
+            </div>
 
-    <label>Dzimšanas gads
-        <input type="number" name="birth_year" value="{{ old('birth_year') }}" min="1900" max="{{ date('Y') }}">
-    </label>
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.birth_year') }}</label>
+                <input type="number" name="birth_year" class="form-control" min="1900" max="{{ date('Y') }}" value="{{ old('birth_year') }}">
+            </div>
 
-    <button type="submit">Reģistrēties</button>
-</form>
+            <button type="submit" class="btn btn-primary">{{ __('app.register') }}</button>
+        </form>
 
-<p>Jau ir konts? <a href="{{ route('login') }}">Pieteikties</a></p>
+        <p class="mt-3">{{ __('app.have_account') }} <a href="{{ route('login') }}">{{ __('app.login') }}</a></p>
+    </div>
+</div>
 @endsection

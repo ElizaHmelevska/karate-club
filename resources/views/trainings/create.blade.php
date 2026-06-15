@@ -2,12 +2,13 @@
 @section('title', __('app.add_training'))
 
 @section('content')
-<h1>{{ __('app.add_training') }}</h1>
+<h1 class="mb-4">{{ __('app.add_training') }}</h1>
 
-<form method="POST" action="{{ route('trainings.store') }}">
+<form method="POST" action="{{ route('trainings.store') }}" class="col-md-6">
     @csrf
     @include('trainings._form')
-    <button type="submit">{{ __('app.save') }}</button>
-    <a href="{{ route('trainings.index') }}">{{ __('app.cancel') }}</a>
+
+    <button type="submit" class="btn btn-primary">{{ __('app.save') }}</button>
+    <a href="{{ route('trainings.index') }}" class="btn btn-secondary">{{ __('app.cancel') }}</a>
 </form>
 @endsection

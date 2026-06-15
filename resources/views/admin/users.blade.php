@@ -2,11 +2,11 @@
 @section('title', __('app.admin_panel'))
 
 @section('content')
-<h1>{{ __('app.all_users') }}</h1>
+<h1 class="mb-4">{{ __('app.all_users') }}</h1>
 
-<a href="{{ route('admin.trash') }}">{{ __('app.trash') }}</a>
+<a href="{{ route('admin.trash') }}" class="btn btn-outline-secondary mb-3">{{ __('app.trash') }}</a>
 
-<table>
+<table class="table align-middle">
     <thead>
         <tr>
             <th>{{ __('app.name') }}</th>
@@ -22,28 +22,32 @@
             <td>{{ $user->name }} {{ $user->surname }}</td>
             <td>{{ $user->email }}</td>
             <td>{{ $user->role }}</td>
-            <td>{{ $user->rank?->name ?? '—' }}</td>
             <td>
-                {{-- Change role --}}
-                <form method="POST" action="{{ route('admin.users.role', $user) }}" style="display:inline">
-                    @csrf @method('PUT')
-                    <select name="role">
-                        <option value="student" @selected($user->role === 'student')>Student</option>
-                        <option value="coach"   @selected($user->role === 'coach')>Coach</option>
-                        <option value="admin"   @selected($user->role === 'admin')>Admin</option>
-                    </select>
-                    <button type="submit">{{ __('app.change_role') }}</button>
-                </form>
-
-                {{-- Delete (not self) --}}
-                @if($user->id !== Auth::id())
-                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
-                          style="display:inline"
-                          onsubmit="return confirm('Dzēst šo lietotāju?')">
-                        @csrf @method('DELETE')
-                        <button type="submit">{{ __('app.delete_user') }}</button>
-                    </form>
+                @if($user->rank)
+                    <td>{{ $user->rank->name ?? '—' }}</td>
+                @else
+                    —
                 @endif
+            </td>
+            <td>
+                <div class="d-flex gap-2 flex-wrap">
+                    <form method="POST" action="{{ route('admin.users.role', $user) }}" class="d-flex gap-1">
+                        @csrf @method('PUT')
+                        <select name="role" class="form-select form-select-sm">
+                            <option value="student" @selected($user->role === 'student')>Student</option>
+                            <option value="coach"   @selected($user->role === 'coach')>Coach</option>
+                            <option value="admin"   @selected($user->role === 'admin')>Admin</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-outline-primary">{{ __('app.change_role') }}</button>
+                    </form>
+
+                    @if($user->id !== Auth::id())
+                        <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Dzēst šo lietotāju?')">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-outline-danger">{{ __('app.delete_user') }}</button>
+                        </form>
+                    @endif
+                </div>
             </td>
         </tr>
         @endforeach

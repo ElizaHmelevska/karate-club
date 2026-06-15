@@ -87,4 +87,15 @@ return [
     'belt_history' => 'Jostu vēsture',
     'exam_date'    => 'Eksāmena datums',
     'awarded_by'   => 'Piešķīra',
+
+    'login_title'        => 'Pieteikšanās',
+    'register_title'     => 'Reģistrācija',
+    'password'           => 'Parole',
+    'confirm_password'   => 'Apstiprināt paroli',
+    'no_account'         => 'Nav konta?',
+    'have_account'       => 'Jau ir konts?',
+    'not_specified'      => '— nav norādīts —',
+    'invalid_credentials'=> 'Nepareizs e-pasts vai parole.',
+    'welcome_back' => 'Laipni lūdzam atpakaļ!',
+    'registration_success' => 'Reģistrācija veiksmīga! Laipni lūdzam!',
 ];

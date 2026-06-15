@@ -14,8 +14,4 @@ class Rank extends Model
         return $this->hasMany(User::class);
     }
 
-    public function badgeClass(): string
-    {
-        return 'belt belt-' . $this->color;
-    }
 }

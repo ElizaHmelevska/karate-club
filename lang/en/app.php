@@ -86,4 +86,16 @@ return [
     'belt_history' => 'Belt History',
     'exam_date'    => 'Exam Date',
     'awarded_by'   => 'Awarded by',
+
+    'login_title'        => 'Login',
+    'register_title'     => 'Registration',
+    'password'           => 'Password',
+    'confirm_password'   => 'Confirm Password',
+    'remember_me'        => 'Remember me',
+    'no_account'         => "Don't have an account?",
+    'have_account'       => 'Already have an account?',
+    'not_specified'      => '— not specified —',
+    'invalid_credentials'=> 'Invalid email or password.',
+    'welcome_back' => 'Welcome back!',
+    'registration_success' => 'Registration successful! Welcome!',
 ];

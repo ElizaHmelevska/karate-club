@@ -2,46 +2,51 @@
 @section('title', __('app.trash'))
 
 @section('content')
-<h1>{{ __('app.trash') }}</h1>
+<a href="{{ route('admin.users.index') }}" class="btn btn-link mb-3 ps-0">← {{ __('app.back') }}</a>
 
-<a href="{{ route('admin.users.index') }}">← {{ __('app.back') }}</a>
+<h1 class="mb-4">{{ __('app.trash') }}</h1>
 
-{{-- Deleted users --}}
-<h2>{{ __('app.deleted_users') }}</h2>
+<h2 class="mb-3">{{ __('app.deleted_users') }}</h2>
+<table class="table mb-4">
+    <tbody>
+        @forelse($deletedUsers as $user)
+            <tr>
+                <td>{{ $user->name }} {{ $user->surname }} — {{ $user->email }}</td>
+                <td>{{ $user->deleted_at->format('d.m.Y') }}</td>
+                <td>
+                    <form method="POST" action="{{ route('admin.users.restore', $user->id) }}">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-outline-success">{{ __('app.restore_user') }}</button>
+                    </form>
+                </td>
+            </tr>
+        @empty
+            <tr><td>{{ __('app.no_deleted_users') }}</td></tr>
+        @endforelse
+    </tbody>
+</table>
 
-@forelse($deletedUsers as $user)
-    <div>
-        <span>{{ $user->name }} {{ $user->surname }} — {{ $user->email }}</span>
-        <span>Dzēsts: {{ $user->deleted_at->format('d.m.Y') }}</span>
-
-        <form method="POST" action="{{ route('admin.users.restore', $user->id) }}" style="display:inline">
-            @csrf
-            <button type="submit">{{ __('app.restore_user') }}</button>
-        </form>
-    </div>
-@empty
-    <p>{{ __('app.no_deleted_users') }}</p>
-@endforelse
-
-{{-- Deleted trainings --}}
-<h2>{{ __('app.deleted_trainings') }}</h2>
-
-@forelse($deletedTrainings as $training)
-    <div>
-        <span>
-            {{ $training->starts_at->format('d.m.Y H:i') }}
-            — {{ $training->coach->name }} {{ $training->coach->surname }}
-            — {{ $training->location->name }}
-        </span>
-        <span>Dzēsts: {{ $training->deleted_at->format('d.m.Y') }}</span>
-
-        <form method="POST" action="{{ route('admin.trainings.restore', $training->id) }}" style="display:inline">
-            @csrf
-            <button type="submit">{{ __('app.restore_training') }}</button>
-        </form>
-    </div>
-@empty
-    <p>{{ __('app.no_deleted_trainings') }}</p>
-@endforelse
-
+<h2 class="mb-3">{{ __('app.deleted_trainings') }}</h2>
+<table class="table">
+    <tbody>
+        @forelse($deletedTrainings as $training)
+            <tr>
+                <td>
+                    {{ $training->starts_at->format('d.m.Y H:i') }}
+                    — {{ $training->coach->name }} {{ $training->coach->surname }}
+                    — {{ $training->location->name }}
+                </td>
+                <td>{{ $training->deleted_at->format('d.m.Y') }}</td>
+                <td>
+                    <form method="POST" action="{{ route('admin.trainings.restore', $training->id) }}">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-outline-success">{{ __('app.restore_training') }}</button>
+                    </form>
+                </td>
+            </tr>
+        @empty
+            <tr><td>{{ __('app.no_deleted_trainings') }}</td></tr>
+        @endforelse
+    </tbody>
+</table>
 @endsection

@@ -3,47 +3,44 @@
 @section('title', __('app.my_profile'))
 
 @section('content')
-<h1>{{ __('app.my_profile') }}</h1>
+<h1 class="mb-4">{{ __('app.my_profile') }}</h1>
 
-<div class="training-detail">
-    <div class="profile-header">
+<div class="row mb-4 align-items-center">
+    <div class="col-auto">
         @if($user->photo_path)
-            <img src="{{ Storage::url($user->photo_path) }}"
-                 alt="Profila foto"
-                 style="width:100px;height:100px;object-fit:cover;border-radius:50%">
+            <img src="{{ Storage::url($user->photo_path) }}" alt="{{ $user->name }}"
+                 class="rounded-circle" style="width:100px;height:100px;object-fit:cover">
         @else
-            <div style="width:100px;height:100px;border-radius:50%;background:#e5e7eb;
-                        display:flex;align-items:center;justify-content:center;font-size:36px">
-                👤
+            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white"
+                 style="width:100px;height:100px;font-size:2rem">
+                {{ substr($user->name, 0, 1) }}{{ substr($user->surname, 0, 1) }}
             </div>
         @endif
-
-        <div class="profile-info">
-            <h2>{{ $user->name }} {{ $user->surname }}</h2>
-            <p><strong>{{ __('app.email') }}:</strong> {{ $user->email }}</p>
-            <p><strong>{{ __('app.role') }}:</strong> {{ $user->role }}</p>
-            <p><strong>{{ __('app.rank') }}:</strong>
-                @if($user->rank)
-                    <span class="{{ $user->rank->badgeClass() }}">{{ $user->rank->name }}</span>
-                @else
-                    —
-                @endif
-            </p>
-            <p><strong>{{ __('app.gender') }}:</strong> {{ $user->gender ?? '—' }}</p>
-            <p><strong>{{ __('app.birth_year') }}:</strong> {{ $user->birth_year ?? '—' }}</p>
-        </div>
     </div>
 
-    <div class="training-actions">
-        <a href="{{ route('profile.edit') }}" class="btn">{{ __('app.edit_profile') }}</a>
+    <div class="col">
+        <h3>{{ $user->name }} {{ $user->surname }}</h3>
+        <p class="mb-1"><strong>{{ __('app.email') }}:</strong> {{ $user->email }}</p>
+        <p class="mb-1"><strong>{{ __('app.role') }}:</strong> {{ $user->role }}</p>
+            @if($user->rank)
+            <p class="mb-1"><strong>{{ __('app.rank') }}:</strong> {{ $user->rank->name ?? '—' }}</p>
+            @else
+                —
+            @endif
+        </p>
+        <p class="mb-1"><strong>{{ __('app.gender') }}:</strong> {{ $user->gender ?? '—' }}</p>
+        <p class="mb-1"><strong>{{ __('app.birth_year') }}:</strong> {{ $user->birth_year ?? '—' }}</p>
+    </div>
+
+    <div class="col-auto">
+        <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary">{{ __('app.edit_profile') }}</a>
     </div>
 </div>
 
 {{-- Belt history --}}
 @if($user->rankHistory->isNotEmpty())
-    <h2>{{ __('app.belt_history') }}</h2>
-
-    <table>
+    <h2 class="mb-3">{{ __('app.belt_history') }}</h2>
+    <table class="table table-sm mb-4">
         <thead>
             <tr>
                 <th>{{ __('app.date') }}</th>
@@ -55,13 +52,11 @@
             @foreach($user->rankHistory as $entry)
                 <tr>
                     <td>{{ $entry->exam_date->format('d.m.Y') }}</td>
-                    <td>
                         @if($entry->rank)
-                            <span class="{{ $entry->rank->badgeClass() }}">{{ $entry->rank->name }}</span>
+                            <td>{{ $entry->rank->name ?? '—' }}</td>
                         @else
                             —
                         @endif
-                    </td>
                     <td>
                         @if($entry->awardedBy)
                             {{ $entry->awardedBy->name }} {{ $entry->awardedBy->surname }}
@@ -75,39 +70,38 @@
     </table>
 @endif
 
-{{-- Personal training schedule --}}
+{{-- Student training schedule --}}
 @if($user->isStudent())
-    <h2>{{ __('app.training_list') }}</h2>
-    @forelse($user->trainingsAsStudent()->with(['coach', 'location'])->orderBy('starts_at')->get() as $training)
-        <div class="training-card">
-            <h3>
+    <h2 class="mb-3">{{ __('app.training_list') }}</h2>
+    <ul class="list-group mb-4">
+        @forelse($user->trainingsAsStudent()->with(['coach', 'location'])->orderBy('starts_at')->get() as $training)
+            <li class="list-group-item">
                 <a href="{{ route('trainings.show', $training) }}">
                     {{ $training->starts_at->format('d.m.Y H:i') }} – {{ $training->ends_at->format('H:i') }}
                 </a>
-            </h3>
-            <p>{{ __('app.coach') }}: {{ $training->coach->name }} {{ $training->coach->surname }}</p>
-            <p>{{ __('app.location') }}: {{ $training->location->name }}</p>
-        </div>
-    @empty
-        <p>{{ __('app.no_trainings') }}</p>
-    @endforelse
+                — {{ __('app.location') }}: {{ $training->location->name }}
+            </li>
+        @empty
+            <li class="list-group-item">{{ __('app.no_trainings') }}</li>
+        @endforelse
+    </ul>
 @endif
 
+{{-- Coach trainings --}}
 @if($user->isCoach())
-    <h2>{{ __('app.training_list') }}</h2>
-    @forelse($user->trainingsAsCoach()->with('location')->orderBy('starts_at')->get() as $training)
-        <div class="training-card">
-            <h3>
+    <h2 class="mb-3">{{ __('app.training_list') }}</h2>
+    <ul class="list-group mb-4">
+        @forelse($user->trainingsAsCoach()->with('location')->orderBy('starts_at')->get() as $training)
+            <li class="list-group-item">
                 <a href="{{ route('trainings.show', $training) }}">
                     {{ $training->starts_at->format('d.m.Y H:i') }} – {{ $training->ends_at->format('H:i') }}
                 </a>
-            </h3>
-            <p>{{ __('app.location') }}: {{ $training->location->name }}</p>
-            <p>{{ $training->registrations()->count() }} {{ __('app.registered_students') }}</p>
-        </div>
-    @empty
-        <p>{{ __('app.no_trainings') }}</p>
-    @endforelse
+                — {{ __('app.location') }}: {{ $training->location->name }}
+                — {{ $training->registrations()->count() }} {{ __('app.registered_students') }}
+            </li>
+        @empty
+            <li class="list-group-item">{{ __('app.no_trainings') }}</li>
+        @endforelse
+    </ul>
 @endif
-
 @endsection

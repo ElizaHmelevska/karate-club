@@ -40,6 +40,6 @@ class RegisterController extends Controller
         Auth::login($user);
 
         return redirect()->route('trainings.index')
-                         ->with('success', 'Reģistrācija veiksmīga! Laipni lūdzam!');
+                 ->with('success', __('app.registration_success'));
     }
 }

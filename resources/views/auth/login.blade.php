@@ -1,28 +1,30 @@
 @extends('layouts.app')
-@section('title', 'Pieteikšanās')
+@section('title', __('app.login_title'))
 
 @section('content')
-<h1>Pieteikšanās</h1>
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h1 class="mb-4">{{ __('app.login_title') }}</h1>
 
-<form method="POST" action="{{ route('login.store') }}">
-    @csrf
+        <form method="POST" action="{{ route('login.store') }}">
+            @csrf
 
-    <label>E-pasts
-        <input type="email" name="email" value="{{ old('email') }}" required autofocus>
-    </label>
-    @error('email')<span>{{ $message }}</span>@enderror
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.email') }}</label>
+                <input type="email" name="email" class="form-control" value="{{ old('email') }}" required autofocus>
+                @error('email')<div class="text-danger small">{{ $message }}</div>@enderror
+            </div>
 
-    <label>Parole
-        <input type="password" name="password" required>
-    </label>
-    @error('password')<span>{{ $message }}</span>@enderror
+            <div class="mb-3">
+                <label class="form-label">{{ __('app.password') }}</label>
+                <input type="password" name="password" class="form-control" required>
+                @error('password')<div class="text-danger small">{{ $message }}</div>@enderror
+            </div>
 
-    <label>
-        <input type="checkbox" name="remember"> Atcerēties mani
-    </label>
+            <button type="submit" class="btn btn-primary">{{ __('app.login') }}</button>
+        </form>
 
-    <button type="submit">Pieteikties</button>
-</form>
-
-<p>Nav konta? <a href="{{ route('register') }}">Reģistrēties</a></p>
+        <p class="mt-3">{{ __('app.no_account') }} <a href="{{ route('register') }}">{{ __('app.register') }}</a></p>
+    </div>
+</div>
 @endsection
